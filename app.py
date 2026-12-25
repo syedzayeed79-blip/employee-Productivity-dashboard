@@ -35,15 +35,36 @@ col2.metric("Avg Salary (USD)", f"${int(filtered_df[sal_col].mean()):,}")
 col3.metric(
     "High Burnout Risk", int((filtered_df["Burnout_Risk"] == "High").sum())
 )
+# Two charts in one row
+chart1, chart2 = st.columns(2)
 
-# Chart
-st.subheader("Productivity Score by Department")
-dept_prod = filtered_df.groupby("Department")[prod_col].mean().round(2)
-st.bar_chart(dept_prod)
+with chart1:
+    st.subheader("Productivity by Department")
+    dept_prod = filtered_df.groupby("Department")[prod_col].mean().round(2)
+    st.bar_chart(dept_prod)
 
-# Data table
-st.subheader("Cleaned Employee Data")
+with chart2:
+    st.subheader("Salary by Department")
+    dept_sal = filtered_df.groupby("Department")[sal_col].mean().round(0)
+    st.bar_chart(dept_sal)
+
+# Employee table
+st.subheader("Employee Data")
 st.dataframe(filtered_df, use_container_width=True)
-st.subheader("Average Salary by Department")
-dept_sal = filtered_df.groupby("Department")[sal_col].mean().round(0)
-st.bar_chart(dept_sal)
+
+# Two charts in one row
+chart1, chart2 = st.columns(2)
+
+with chart1:
+    st.subheader("Productivity by Department")
+    dept_prod = filtered_df.groupby("Department")[prod_col].mean().round(2)
+    st.bar_chart(dept_prod)
+
+with chart2:
+    st.subheader("Salary by Department")
+    dept_sal = filtered_df.groupby("Department")[sal_col].mean().round(0)
+    st.bar_chart(dept_sal)
+
+# Employee table
+st.subheader("Employee Data")
+st.dataframe(filtered_df, use_container_width=True)
