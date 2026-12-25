@@ -2,6 +2,14 @@ import pandas as pd
 import streamlit as st
 
 st.set_page_config(page_title="Employee Productivity Trends", layout="wide")
+# Load CSS
+with open(".streamlit/style.css") as f:
+    css = f.read()
+
+st.markdown(
+    f"<style>{css}</style>",
+    unsafe_allow_html=True
+)
 st.title("Employee Productivity Trends Dashboard")
 
 # Cleaned data load karein
