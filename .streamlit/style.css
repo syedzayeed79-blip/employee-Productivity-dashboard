@@ -1,0 +1,32 @@
+/* Dashboard Background */
+.stApp {
+    background-color: #F3F6FC;
+    color: #1E293B;
+}
+
+/* Dashboard Title */
+h1 {
+    color: #173B70;
+    font-size: 36px;
+    font-weight: bold;
+}
+
+/* Metric Cards */
+[data-testid="stMetric"] {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #DCE4F0;
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background-color: #E5EDFA;
+}
+
+/* Buttons */
+.stButton button {
+    background-color: #2457A6;
+    color: white;
+    border-radius: 8px;
+}
